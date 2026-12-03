@@ -2288,7 +2288,6 @@
     padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--field-bg); cursor: pointer;
   }
   .util-check input { width: 15px; height: 15px; accent-color: var(--accent-solid); margin: 0; }
-  .toast.ok { border-color: color-mix(in srgb, var(--success) 52%, var(--line-strong)); }
   .toast.errore { border-color: color-mix(in srgb, var(--danger) 56%, var(--line-strong)); color: var(--danger); }
   .toast.info { border-color: color-mix(in srgb, var(--accent) 46%, var(--line-strong)); }
 </style>
@@ -2315,7 +2314,7 @@
       { id: 'attention', nome: 'Da guardare', conteggio: 1, evidenza: false }
     ],
     agenzie: [
-      { id: 'dem', nome: 'Agenzia del Demanio', sigla: 'Demanio', codice: 'DEM' },
+      { id: 'dem', nome: 'Agenzia del Demanio', sigla: 'Ag. Demanio', codice: 'DEM' },
       { id: 'mef', nome: 'Ministero Economia e Finanze', sigla: 'MEF', codice: 'MEF' },
       { id: 'ade', nome: 'Agenzia delle Entrate', sigla: 'Entrate', codice: 'ADE' },
       { id: 'adm', nome: 'Agenzia delle Dogane e Monopoli', sigla: 'Dogane', codice: 'ADM' },
@@ -2366,15 +2365,17 @@
       {
         id: 'shared-mailbox-members',
         nome: 'Casella condivisa',
+        sottotitolo: 'Membri · FullAccess / SendAs',
         campi: [
-          { id: 'casella', etichetta: 'Membri · FullAccess / SendAs', tipo: 'email', obbligatorio: true, opzioni: [] }
+          { id: 'casella', etichetta: 'Indirizzo', tipo: 'email', obbligatorio: true, opzioni: [] }
         ]
       },
       {
         id: 'reset-mfa',
         nome: 'Reset MFA',
+        sottotitolo: 'Entra ID · Metodi di accesso',
         campi: [
-          { id: 'utente', etichetta: 'Entra ID · Metodi di accesso', tipo: 'email', obbligatorio: true, opzioni: [] }
+          { id: 'utente', etichetta: 'Indirizzo', tipo: 'email', obbligatorio: true, opzioni: [] }
         ]
       }
     ],
@@ -2436,11 +2437,11 @@
         ticket: [
           {
             numero: 'SHP-0045', stato: 'In attesa', agenzia: 'Agenzia del Demanio', attivita: 'Casella condivisa',
-            mailId: 5, minuti: 10, attesaFino: 'Oggi 14:00', descrizione: 'Abilitazione sola lettura silvia.moretti@agenzia.it'
+            mailId: 5, minuti: 10, attesaFino: 'Oggi 14:00', sla: 58, slaLeft: '2h 20m', descrizione: 'Abilitazione sola lettura silvia.moretti@agenzia.it'
           },
           {
             numero: 'SHP-0042', stato: 'In corso', agenzia: 'Agenzia del Demanio', attivita: 'Casella condivisa',
-            mailId: 1, minuti: 15, attesaFino: '', descrizione: 'Permessi casella condivisa protocollo@agenzia.it'
+            mailId: 1, minuti: 15, attesaFino: '', sla: 78, slaLeft: '3h 05m', descrizione: 'Permessi casella condivisa protocollo@agenzia.it'
           }
         ],
         note: [
@@ -2564,15 +2565,15 @@
         ticket: [
           {
             numero: 'SHP-0047', stato: 'In corso', agenzia: 'Ministero Economia e Finanze', attivita: 'PEC e firme',
-            mailId: 21, minuti: 5, attesaFino: '', descrizione: 'Verifica SPF/DKIM dominio PEC'
+            mailId: 21, minuti: 5, attesaFino: '', sla: 90, slaLeft: '3h 35m', descrizione: 'Verifica SPF/DKIM dominio PEC'
           },
           {
             numero: 'SHP-0044', stato: 'In attesa', agenzia: 'Ministero Economia e Finanze', attivita: 'PEC e firme',
-            mailId: 21, minuti: 10, attesaFino: 'Oggi 14:00', descrizione: 'Firma mobile centralizzata'
+            mailId: 21, minuti: 10, attesaFino: 'Oggi 14:00', sla: 50, slaLeft: '2h 00m', descrizione: 'Firma mobile centralizzata'
           },
           {
             numero: 'SHP-0041', stato: 'In corso', agenzia: 'Ministero Economia e Finanze', attivita: 'PEC e firme',
-            mailId: 21, minuti: 20, attesaFino: '', descrizione: 'Attivazione PEC direzione'
+            mailId: 21, minuti: 20, attesaFino: '', sla: 22, slaLeft: '25m', descrizione: 'Attivazione PEC direzione'
           }
         ],
         note: [],
@@ -2607,7 +2608,7 @@
         ticket: [
           {
             numero: 'SHP-0039', stato: 'In attesa', agenzia: 'Agenzia Uno', attivita: 'Casella condivisa',
-            mailId: 51, minuti: 15, attesaFino: 'Domani 09:00', descrizione: 'Migrazione casella archivio@agenzia.it'
+            mailId: 51, minuti: 15, attesaFino: 'Domani 09:00', sla: 45, slaLeft: '1h 45m', descrizione: 'Migrazione casella archivio@agenzia.it'
           }
         ],
         note: [],
@@ -2624,9 +2625,16 @@
         stato: 'In corso',
         agenzia: 'Ministero Economia e Finanze',
         attivita: 'Reset MFA',
+        reportedAt: '30/11/2026 17:04',
+        openedAt: '30/11/2026 17:09',
+        sla: 82,
+        slaLeft: '3h 15m',
         descrizione: "MFA - Marco Guerrieri\n\nBuongiorno,\n\nsi richiede il reset MFA per marco.guerrieri@mef.gov.it poiché l'utente ha sostituito il cellulare.\n\nVi ringrazio\nFederico",
         minuti: 15,
         attesaFino: '',
+        activities: [
+          { author: 'Mario Rossi', time: '17:09', kind: 'sys', label: 'Aperto', text: 'Ticket aperto (Channel: Internal · In Progress).' }
+        ],
         task: []
       },
       {
@@ -2634,9 +2642,17 @@
         stato: 'In attesa',
         agenzia: 'Agenzia del Demanio',
         attivita: 'Certificati Exchange',
+        reportedAt: '30/11/2026 11:20',
+        openedAt: '30/11/2026 11:25',
+        sla: 55,
+        slaLeft: '2h 10m',
         descrizione: 'Rinnovo certificato Exchange Online\n\nAttività pianificata di rinnovo del certificato SMTP/TLS su tenant Agenzia del Demanio (ref. tecnico: cert.admin@agenzia.it).\nDa eseguire fuori orario lavorativo previa conferma della finestra di manutenzione.',
         minuti: 20,
         attesaFino: 'Domani 09:00',
+        activities: [
+          { author: 'Mario Rossi', time: '11:40', kind: 'work', label: 'In attesa', text: 'In attesa conferma finestra di manutenzione per domani alle 09:00.' },
+          { author: 'Mario Rossi', time: '11:25', kind: 'sys', label: 'Aperto', text: 'Ticket aperto su segnalazione interna.' }
+        ],
         task: [
           { id: 'mt4', testo: 'Controllare rinnovo certificato Exchange', fatto: true, scadenza: 'Venerdì', autore: 'Mario Rossi' }
         ]
@@ -2646,9 +2662,16 @@
         stato: 'In corso',
         agenzia: 'Agenzia del Demanio',
         attivita: 'Casella condivisa',
+        reportedAt: '30/11/2026 10:15',
+        openedAt: '30/11/2026 10:18',
+        sla: 65,
+        slaLeft: '2h 40m',
         descrizione: 'Migrazione caselle condivise sede Roma\n\nAllineamento permessi FullAccess e SendAs sulle caselle condivise della sede di Roma (protocollo.roma@agenzia.it) dopo il cambio di struttura organizzativa.',
         minuti: 25,
         attesaFino: '',
+        activities: [
+          { author: 'Luigi Verdi', time: '10:35', kind: 'comment', label: 'Aggiornamento', text: 'Completata verifica deleghe su 4 caselle su 6.' }
+        ],
         task: [
           { id: 'mt6', testo: 'Completare spostamento caselle sede Roma', fatto: false, scadenza: 'Oggi 17:00', autore: 'Luigi Verdi' }
         ]
@@ -2658,9 +2681,16 @@
         stato: 'In attesa',
         agenzia: 'Agenzia Uno',
         attivita: 'Licenze',
+        reportedAt: '30/11/2026 09:40',
+        openedAt: '30/11/2026 09:45',
+        sla: 40,
+        slaLeft: '1h 35m',
         descrizione: 'Audit licenze Microsoft 365 E3\n\nEstrazione mensile licenze M365 E3 inattive da oltre 60 giorni per verifica riassegnazione con il referente di agenzia (licenze@agenzia.it).',
         minuti: 10,
         attesaFino: 'Oggi 16:00',
+        activities: [
+          { author: 'Sara Gialli', time: '10:05', kind: 'work', label: 'In attesa', text: 'Attesa estrazione report dal portale admin M365.' }
+        ],
         task: [
           { id: 'mt7', testo: 'Esportare report licenze inattive Q4', fatto: false, scadenza: 'Oggi 15:30', autore: 'Sara Gialli' }
         ]
@@ -3659,7 +3689,7 @@
       const emailLike = isEmailField(c);
       return `
         <div>
-          <span class="f-lbl">${emailLike && hintLabel ? `Indirizzo (${esc(hintLabel)})` : `${esc(c.etichetta)}${reqMark}`}</span>
+          <span class="f-lbl">${esc(c.etichetta)}${emailLike && hintLabel ? ` (${esc(hintLabel)})` : reqMark}</span>
           <input class="f-inp" type="${emailLike ? 'email' : 'text'}" data-util-field="${esc(c.id)}" value="${esc(val)}" placeholder="${esc(c.etichetta)}…">
         </div>
         ${emailLike && foundAddrs.length ? `<div class="h-chips" aria-label="Indirizzi nel messaggio">${foundAddrs.map(a => `<button type="button" class="chip ${String(val).toLowerCase() === a ? 'on' : ''}" data-addr="${esc(a)}" data-addr-field="${esc(c.id)}">${esc(a)}</button>`).join('')}</div>` : ''}`;
@@ -3703,7 +3733,7 @@
                 return `
                 <button type="button" class="util-op-card ${activeU?.id === u.id ? 'on' : ''}" role="radio" aria-checked="${activeU?.id === u.id}" data-util-op="${esc(u.id)}">
                   <span class="util-op-head"><b>${esc(u.nome)}</b>${isSug ? '<span class="util-op-sug">Suggerita</span>' : ''}</span>
-                  <span>${esc((u.campi || []).map(c => c.etichetta).join(' · ') || 'Utility operativa')}</span>
+                  <span>${esc(u.sottotitolo || (u.campi || []).map(c => c.etichetta).join(' · ') || 'Utility operativa')}</span>
                 </button>`;
               }).join('')}
             </div>
@@ -4155,7 +4185,7 @@
             <button type="button" class="chip" data-pick-att="newmail">${uiIc('clip', 'sm')}<span>Allega</span></button>
             <button type="button" class="chip ${ui.newMailQuickOpen ? 'on' : ''}" data-toggle-nm-quick>${uiIc('bolt', 'sm')}<span>Risposte rapide ${ui.newMailQuickOpen ? '▴' : '▾'}</span></button>
           </div>
-          ${hasDraft ? '<span style="font-size:11.5px;color:var(--subtle)">Bozza</span>' : ''}
+          <span style="font-size:11.5px;color:var(--subtle)">Bozza</span>
         </div>
         <div class="reply-body-wrap">
           ${ui.newMailQuickOpen ? `
@@ -4168,7 +4198,7 @@
             </div>` : `${draftAttsHTML(ui.newMailAttachments, 'newmail')}<textarea id="nm-text" class="reply-area" data-nm-text placeholder="Scrivi la mail…">${esc(ui.newMailText)}</textarea>`}
         </div>
         <div class="reply-full-foot">
-          <button type="button" class="act-btn ghost" data-close-newmail>${hasDraft ? 'Salva bozza' : 'Chiudi'}</button>
+          <button type="button" class="act-btn ghost" data-close-newmail>Salva bozza</button>
           <button type="button" class="act-btn with-ic" ${ready ? '' : 'disabled'} data-send-newmail>${sendIc}<span>Invia</span></button>
         </div>
       </div>`;
@@ -4327,7 +4357,7 @@
         </article>`;
     }).join('');
     const expandListBtn = ui.listCollapsed ? '<button type="button" class="col-expand-btn" data-toggle-list-collapse title="Mostra coda mail"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5.5L12 10l-4.5 4.5M11.5 5.5L16 10l-4.5 4.5"/></svg><span>Coda</span></button>' : '';
-    const disAttr = !mine ? 'disabled title="Prendi in carico il thread prima di agire" style="opacity:.42;cursor:not-allowed"' : '';
+    const disAttr = '';
 
     return `
       <main class="d-col thread-col-outer">
@@ -4390,7 +4420,7 @@
     const opFilters = getOperatorFilters();
     const allMailTickets = threads.flatMap(tr => (tr.ticket || []).map(k => {
       const ow = inferThreadOwner(tr), isHold = isTicketOnHold(k);
-      return { numero: k.numero, ownerId: ow.id, ownerName: ow.nome, isHold, attesaFino: k.attesaFino || '', time: tr.ultimaAttivita || '', agenzia: k.agenzia, attivita: k.attivita, subj: k.descrizione || k.attivita, minuti: ticketMinutes(k), threadId: tr.id, threadSubject: tr.oggetto };
+      return { numero: k.numero, ownerId: ow.id, ownerName: ow.nome, isHold, attesaFino: k.attesaFino || '', time: tr.ultimaAttivita || '', sla: k.sla, slaLeft: k.slaLeft || '', agenzia: k.agenzia, attivita: k.attivita, subj: k.descrizione || k.attivita, minuti: ticketMinutes(k), threadId: tr.id, threadSubject: tr.oggetto };
     }));
     const allMailless = mailless.map(x => {
       const ow = inferMaillessOwner(x), isHold = isTicketOnHold(x);
@@ -4439,8 +4469,13 @@
 
     const STATUS_FILTERS = [['all', 'Tutti', () => true], ['working', 'In corso', x => !x.isHold], ['hold', 'In attesa', x => x.isHold]];
     const slaRingAvatar = (iconHTML, x) => {
-      const pct = x.isHold ? 52 : 80, ringTone = x.isHold ? 'warn' : 'ok', circ = 97.39, off = (circ * (1 - pct / 100)).toFixed(2);
-      return { ringTone, html: `<span class="row-av has-sla ${ringTone}"><svg class="sla-ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="sla-track" cx="18" cy="18" r="15.5"/><circle class="sla-arc" cx="18" cy="18" r="15.5" stroke-dasharray="${circ}" stroke-dashoffset="${off}"/></svg>${iconHTML}</span>` };
+      const pct = Math.max(6, Math.min(100, Number(x.sla ?? (x.isHold ? 52 : 85))));
+      const ringTone = x.isHold ? 'warn' : pct <= 25 ? 'danger' : 'ok';
+      const circ = 97.39, off = (circ * (1 - pct / 100)).toFixed(2);
+      const tip = x.isHold
+        ? `${x.statusLabel || x.stato || 'In attesa'} · SLA in pausa (${pct}%${x.slaLeft ? ` · ${x.slaLeft}` : ''})`
+        : `In corso · SLA residua ${pct}%${x.slaLeft ? ` (${x.slaLeft})` : ''}`;
+      return { ringTone, html: `<span class="row-av has-sla ${ringTone}" title="${esc(tip)}"><svg class="sla-ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="sla-track" cx="18" cy="18" r="15.5"/><circle class="sla-arc" cx="18" cy="18" r="15.5" stroke-dasharray="${circ}" stroke-dashoffset="${off}"/></svg>${iconHTML}</span>` };
     };
     const listColHTML = `
       <section class="d-col ${listFloating ? 'list-floating' : ''}" aria-label="Elenco ticket">
@@ -4457,16 +4492,20 @@
             <section class="tk-group" aria-label="Ticket senza mail">
               <div class="tk-group-head">${ticketIc}<span>Senza mail</span><span class="tk-group-sub">· gestibili qui</span><span class="tk-group-cnt">${maillessItems.length}</span></div>
               ${maillessItems.length ? maillessItems.map(x => {
-                const av = slaRingAvatar(ticketIc, x), rightTime = x.isHold && x.attesaFino ? x.attesaFino : `${x.minuti}m`;
-                return `<div role="button" tabindex="0" class="row-item has-sla ${!ui.mlNewOpen && sel?.numero === x.numero ? 'active' : ''}" data-select-ml="${esc(x.numero)}">${av.html}<div class="row-r1"><span class="row-from">${esc(agencyShort(x.agenzia))}</span><span class="row-time ${x.isHold ? 'warn' : ''}">${esc(rightTime)}</span></div><div class="row-r2"><span class="row-subj">${esc(x.numero)}</span></div><div class="row-r3"><span class="row-meta"><span>${esc(activityName(x.attivita))}</span></span><span class="op-tag ${x.ownerId === 'mine' ? 'mine' : ''}">${esc(cognomeDa(x.ownerName))}</span></div></div>`;
+                const av = slaRingAvatar(ticketIc, x);
+                const rightTime = x.isHold && x.attesaFino ? x.attesaFino : (x.slaLeft || (x.openedAt ? x.openedAt.split(' ').pop() : `${x.minuti}m`));
+                const timeCls = x.isHold ? 'warn' : av.ringTone === 'danger' ? 'danger' : '';
+                return `<div role="button" tabindex="0" class="row-item has-sla ${!ui.mlNewOpen && sel?.numero === x.numero ? 'active' : ''}" data-select-ml="${esc(x.numero)}">${av.html}<div class="row-r1"><span class="row-from">${esc(agencyShort(x.agenzia))}</span><span class="row-time ${timeCls}">${esc(rightTime)}</span></div><div class="row-r2"><span class="row-subj">${esc(x.numero)}</span></div><div class="row-r3"><span class="row-meta"><span>${esc(activityName(x.attivita))}</span></span><span class="op-tag ${x.ownerId === 'mine' ? 'mine' : ''}">${esc(cognomeDa(x.ownerName))}</span></div></div>`;
               }).join('') : '<p style="margin:8px 12px;font-size:12px;color:var(--subtle)">Nessun ticket senza mail.</p>'}
             </section>` : ''}
           ${showMail ? `
             <section class="tk-group" aria-label="Ticket da mail">
               <div class="tk-group-head">${uiIc('mail', 'sm')}<span>Da mail</span><span class="tk-group-sub">· apre il thread</span><span class="tk-group-cnt">${mailItems.length}</span></div>
               ${mailItems.length ? mailItems.map(x => {
-                const av = slaRingAvatar(uiIc('mail', 'sm'), x), rightTime = x.isHold && x.attesaFino ? x.attesaFino : (x.time || '');
-                return `<div role="button" tabindex="0" class="row-item has-sla" data-open-ticket-thread="${x.threadId}:${esc(x.numero)}" title="Apri thread «${esc(x.threadSubject)}»">${av.html}<div class="row-r1"><span class="row-from">${esc(agencyShort(x.agenzia))}</span><span class="row-time ${x.isHold ? 'warn' : ''}">${esc(rightTime)}</span></div><div class="row-r2"><span class="row-subj">${esc(x.numero)}</span></div><div class="row-r3"><span class="row-meta"><span>${esc(activityName(x.attivita))}</span></span><span class="op-tag ${x.ownerId === 'mine' ? 'mine' : ''}">${esc(cognomeDa(x.ownerName))}</span></div></div>`;
+                const av = slaRingAvatar(uiIc('mail', 'sm'), x);
+                const rightTime = x.isHold && x.attesaFino ? x.attesaFino : (x.slaLeft || x.time || '');
+                const timeCls = x.isHold ? 'warn' : av.ringTone === 'danger' ? 'danger' : '';
+                return `<div role="button" tabindex="0" class="row-item has-sla" data-open-ticket-thread="${x.threadId}:${esc(x.numero)}" title="Apri thread «${esc(x.threadSubject)}»">${av.html}<div class="row-r1"><span class="row-from">${esc(agencyShort(x.agenzia))}</span><span class="row-time ${timeCls}">${esc(rightTime)}</span></div><div class="row-r2"><span class="row-subj">${esc(x.numero)}</span></div><div class="row-r3"><span class="row-meta"><span>${esc(activityName(x.attivita))}</span></span><span class="op-tag ${x.ownerId === 'mine' ? 'mine' : ''}">${esc(cognomeDa(x.ownerName))}</span></div></div>`;
               }).join('') : '<p style="margin:8px 12px;font-size:12px;color:var(--subtle)">Nessun ticket da mail.</p>'}
             </section>` : ''}
         </div>
@@ -4498,16 +4537,30 @@
       </div>` : sel ? `
       <div class="t-head">
         <div class="t-head-row" style="justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:8px">${mlExpandListBtn}<h2 class="t-subj" style="flex:0 1 auto">${esc(sel.subj)}</h2><div class="t-tags"><span class="tag-pill ${sel.tone}">${esc(sel.statusLabel)}</span></div></div>
-        <div class="t-toolbar"><div class="t-opener"><span class="tk-num" style="font-size:13.5px">${esc(sel.numero)}</span><span style="color:var(--subtle);font-size:12.5px">· ${esc(sel.ownerName)}</span></div><button type="button" class="chip" data-toast="Apro ${esc(sel.numero)} su AMP (ServiceNow)">Apri su AMP ↗</button></div>
+        <div class="t-toolbar"><div class="t-opener"><span class="tk-num" style="font-size:13.5px">${esc(sel.numero)}</span><span style="color:var(--subtle);font-size:12.5px">· ${esc(sel.ownerName)}${sel.openedAt ? ` · Aperto ${esc(sel.openedAt)}` : ''}</span></div><button type="button" class="chip" data-toast="Apro ${esc(sel.numero)} su AMP (ServiceNow)">Apri su AMP ↗</button></div>
       </div>
       <div class="amp-scroll">
         <div class="amp-meta-grid" aria-label="Riepilogo AMP">
           <div class="amp-field"><span class="amp-field-lbl">Agenzia</span><span class="amp-field-val">${esc(agencyName(sel.agenzia))}</span></div>
           <div class="amp-field"><span class="amp-field-lbl">Attività</span><span class="amp-field-val">${esc(activityName(sel.attivita))}</span></div>
-          <div class="amp-field"><span class="amp-field-lbl">Stato</span><span class="amp-field-val">${esc(sel.statusLabel)}</span></div>
+          <div class="amp-field"><span class="amp-field-lbl">Data ricezione richiesta</span><span class="amp-field-val">${esc(sel.reportedAt || '—')}</span>${sel.openedAt ? `<span class="amp-field-sub">Aperta: ${esc(sel.openedAt)}</span>` : ''}</div>
           <div class="amp-field"><span class="amp-field-lbl">Tempistiche di esecuzione</span><span class="amp-field-val">${formatTimeWorked(sel.minuti)}</span><span class="amp-field-sub">${sel.isHold ? `In attesa fino a ${esc(sel.attesaFino)}` : 'In corso di lavorazione'}</span></div>
         </div>
         <div class="amp-desc-box"><span class="amp-field-lbl">Description</span><p class="amp-desc-body">${formatBody(sel.body, ui.mlSideSection === 'utility')}</p></div>
+        <div style="display:grid;gap:8px">
+          <span class="amp-field-lbl" style="padding:0 2px">Activities &amp; Note (${(sel.activities || []).length})</span>
+          <div class="amp-act-list">
+            ${(sel.activities || []).map(a => `
+              <div class="amp-act-item ${a.kind || 'sys'}">
+                <div class="amp-act-head">
+                  <b>${esc(a.author)}</b>
+                  <span class="tag-pill ${a.kind === 'work' ? 'warn' : a.kind === 'comment' ? 'accent' : ''}">${esc(a.label)}</span>
+                  <span style="margin-left:auto">${esc(a.time)}</span>
+                </div>
+                <p class="amp-act-txt">${esc(a.text)}</p>
+              </div>`).join('')}
+          </div>
+        </div>
       </div>` : '<div class="empty-state"><b>Nessun ticket senza mail aperto</b><p>Usa «+ Nuovo» per registrare una richiesta interna.</p></div>';
 
     const mlInlineFormHTML = x => {
@@ -4551,7 +4604,7 @@
       return `
         <div class="d-side-body"><div class="side-form">
           ${sel ? `<div class="util-tk-bar"><div class="util-tk-meta"><span>Ticket di riferimento</span><b>${esc(sel.numero)} · ${esc(agencyShort(sel.agenzia))}</b></div></div>` : ''}
-          <div><span class="f-lbl">Operazione</span><div class="util-ops">${utils.map(u => `<button type="button" class="util-op-card ${activeU?.id === u.id ? 'on' : ''}" data-util-op="${esc(u.id)}"><span class="util-op-head"><b>${esc(u.nome)}</b></span><span>${esc((u.campi || []).map(c => c.etichetta).join(' · ') || 'Utility operativa')}</span></button>`).join('')}</div></div>
+          <div><span class="f-lbl">Operazione</span><div class="util-ops">${utils.map(u => `<button type="button" class="util-op-card ${activeU?.id === u.id ? 'on' : ''}" data-util-op="${esc(u.id)}"><span class="util-op-head"><b>${esc(u.nome)}</b></span><span>${esc(u.sottotitolo || (u.campi || []).map(c => c.etichetta).join(' · ') || 'Utility operativa')}</span></button>`).join('')}</div></div>
           ${utilityDynamicFieldsHTML(activeU, foundAddrs, 'scrivi o clicca nella Description')}
         </div></div>
         <div class="d-side-foot"><span class="fwd-hint">${ready ? (sel ? `Applicata a ${sel.numero}` : 'Pronta da eseguire') : 'Compila i campi obbligatori'}</span><button type="button" class="act-btn" ${ready ? '' : 'disabled'} data-ml-utility-run="${esc(sel?.numero || '')}">Esegui</button></div>`;
@@ -4563,11 +4616,10 @@
             <div class="tk-top"><span class="tk-num">${esc(sel.numero)}</span><span class="tag-pill ${sel.tone}">${esc(sel.statusLabel)}</span></div>
             <div class="tk-subj">${esc(sel.subj)}</div>
             <div class="tk-foot"><span class="tk-foot-lbl"><span>Tempo lavorato</span>${isTimeDirty(sel) ? '<span class="time-dirty-hint">da salvare</span>' : ''}</span><div class="timer ${isTimeDirty(sel) ? 'is-dirty' : ''}"><button type="button" data-ml-time="-5" data-ml-tk="${esc(sel.numero)}">−</button><b>${sel.minuti} min</b><button type="button" data-ml-time="5" data-ml-tk="${esc(sel.numero)}">+</button></div></div>
-            <div class="tk-actions">
+            <div class="tk-actions cols-3">
               <button type="button" class="tk-act-btn ok" data-ml-act="close" data-ml-tk="${esc(sel.numero)}" aria-pressed="${isActOpen && ui.mlActionType === 'close'}">${uiIc('check', 'sm')}<span>Chiudi</span></button>
               <button type="button" class="tk-act-btn warn" data-ml-act="hold" data-ml-tk="${esc(sel.numero)}" aria-pressed="${isActOpen && ui.mlActionType === 'hold'}">${uiIc('clock', 'sm')}<span>Attesa</span></button>
               <button type="button" class="tk-act-btn accent" data-ml-act="update" data-ml-tk="${esc(sel.numero)}" aria-pressed="${isActOpen && ui.mlActionType === 'update'}">${uiIc('comment', 'sm')}<span>Aggiorna</span></button>
-              <button type="button" class="tk-act-btn fwd" data-ml-act="forward" data-ml-tk="${esc(sel.numero)}" aria-pressed="${isActOpen && ui.mlActionType === 'forward'}">${uiIc('fwd', 'sm')}<span>Inoltra</span></button>
             </div>
             ${isActOpen ? mlInlineFormHTML(sel) : ''}
           </div>` : '<p style="margin:12px 6px;text-align:center;font-size:12.5px;color:var(--subtle)">Seleziona un ticket senza mail dalla lista per gestirlo.</p>'}</div>`;

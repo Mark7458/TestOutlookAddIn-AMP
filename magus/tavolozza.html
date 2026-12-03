@@ -2935,7 +2935,6 @@
     padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--field-bg); cursor: pointer;
   }
   .util-check input { width: 15px; height: 15px; accent-color: var(--accent-solid); margin: 0; }
-  .toast.ok { border-color: color-mix(in srgb, var(--success) 52%, var(--line-strong)); }
   .toast.errore { border-color: color-mix(in srgb, var(--danger) 56%, var(--line-strong)); color: var(--danger); }
   .toast.info { border-color: color-mix(in srgb, var(--accent) 46%, var(--line-strong)); }
 </style>
@@ -2962,7 +2961,7 @@
       { id: 'attention', nome: 'Da guardare', conteggio: 1, evidenza: false }
     ],
     agenzie: [
-      { id: 'dem', nome: 'Agenzia del Demanio', sigla: 'Demanio', codice: 'DEM' },
+      { id: 'dem', nome: 'Agenzia del Demanio', sigla: 'Ag. Demanio', codice: 'DEM' },
       { id: 'mef', nome: 'Ministero Economia e Finanze', sigla: 'MEF', codice: 'MEF' },
       { id: 'ade', nome: 'Agenzia delle Entrate', sigla: 'Entrate', codice: 'ADE' },
       { id: 'adm', nome: 'Agenzia delle Dogane e Monopoli', sigla: 'Dogane', codice: 'ADM' },
@@ -3013,15 +3012,17 @@
       {
         id: 'shared-mailbox-members',
         nome: 'Casella condivisa',
+        sottotitolo: 'Membri · FullAccess / SendAs',
         campi: [
-          { id: 'casella', etichetta: 'Membri · FullAccess / SendAs', tipo: 'email', obbligatorio: true, opzioni: [] }
+          { id: 'casella', etichetta: 'Indirizzo', tipo: 'email', obbligatorio: true, opzioni: [] }
         ]
       },
       {
         id: 'reset-mfa',
         nome: 'Reset MFA',
+        sottotitolo: 'Entra ID · Metodi di accesso',
         campi: [
-          { id: 'utente', etichetta: 'Entra ID · Metodi di accesso', tipo: 'email', obbligatorio: true, opzioni: [] }
+          { id: 'utente', etichetta: 'Indirizzo', tipo: 'email', obbligatorio: true, opzioni: [] }
         ]
       }
     ],
@@ -3083,11 +3084,11 @@
         ticket: [
           {
             numero: 'SHP-0042', stato: 'In corso', agenzia: 'Agenzia del Demanio', attivita: 'Casella condivisa',
-            mailId: 1, minuti: 15, attesaFino: '', descrizione: 'Permessi casella condivisa protocollo@agenzia.it'
+            mailId: 1, minuti: 15, attesaFino: '', sla: 78, slaLeft: '3h 05m', descrizione: 'Permessi casella condivisa protocollo@agenzia.it'
           },
         {
             numero: 'SHP-0045', stato: 'In attesa', agenzia: 'Agenzia del Demanio', attivita: 'Casella condivisa',
-            mailId: 5, minuti: 10, attesaFino: 'Oggi 14:00', descrizione: 'Abilitazione sola lettura silvia.moretti@agenzia.it'
+            mailId: 5, minuti: 10, attesaFino: 'Oggi 14:00', sla: 58, slaLeft: '2h 20m', descrizione: 'Abilitazione sola lettura silvia.moretti@agenzia.it'
           }
         ],
         note: [
@@ -3211,15 +3212,15 @@
         ticket: [
           {
             numero: 'SHP-0041', stato: 'In corso', agenzia: 'Ministero Economia e Finanze', attivita: 'PEC e firme',
-            mailId: 21, minuti: 20, attesaFino: '', descrizione: 'Attivazione PEC direzione'
+            mailId: 21, minuti: 20, attesaFino: '', sla: 22, slaLeft: '25m', descrizione: 'Attivazione PEC direzione'
           },
         {
             numero: 'SHP-0044', stato: 'In attesa', agenzia: 'Ministero Economia e Finanze', attivita: 'PEC e firme',
-            mailId: 21, minuti: 10, attesaFino: 'Oggi 14:00', descrizione: 'Firma mobile centralizzata'
+            mailId: 21, minuti: 10, attesaFino: 'Oggi 14:00', sla: 50, slaLeft: '2h 00m', descrizione: 'Firma mobile centralizzata'
           },
         {
             numero: 'SHP-0047', stato: 'In corso', agenzia: 'Ministero Economia e Finanze', attivita: 'PEC e firme',
-            mailId: 21, minuti: 5, attesaFino: '', descrizione: 'Verifica SPF/DKIM dominio PEC'
+            mailId: 21, minuti: 5, attesaFino: '', sla: 90, slaLeft: '3h 35m', descrizione: 'Verifica SPF/DKIM dominio PEC'
           }
         ],
         note: [],
@@ -3254,7 +3255,7 @@
         ticket: [
           {
             numero: 'SHP-0039', stato: 'In attesa', agenzia: 'Agenzia Uno', attivita: 'Casella condivisa',
-            mailId: 51, minuti: 15, attesaFino: 'Domani 09:00', descrizione: 'Migrazione casella archivio@agenzia.it'
+            mailId: 51, minuti: 15, attesaFino: 'Domani 09:00', sla: 45, slaLeft: '1h 45m', descrizione: 'Migrazione casella archivio@agenzia.it'
           }
         ],
         note: [],
@@ -3271,9 +3272,16 @@
         stato: 'In corso',
         agenzia: 'Ministero Economia e Finanze',
         attivita: 'Reset MFA',
+        reportedAt: '30/11/2026 17:04',
+        openedAt: '30/11/2026 17:09',
+        sla: 82,
+        slaLeft: '3h 15m',
         descrizione: "MFA - Marco Guerrieri\n\nBuongiorno,\n\nsi richiede il reset MFA per marco.guerrieri@mef.gov.it poiché l'utente ha sostituito il cellulare.\n\nVi ringrazio\nFederico",
         minuti: 15,
         attesaFino: '',
+        activities: [
+          { author: 'Mario Rossi', time: '17:09', kind: 'sys', label: 'Aperto', text: 'Ticket aperto (Channel: Internal · In Progress).' }
+        ],
         task: []
       },
       {
@@ -3281,9 +3289,17 @@
         stato: 'In attesa',
         agenzia: 'Agenzia del Demanio',
         attivita: 'Certificati Exchange',
+        reportedAt: '30/11/2026 11:20',
+        openedAt: '30/11/2026 11:25',
+        sla: 55,
+        slaLeft: '2h 10m',
         descrizione: 'Rinnovo certificato Exchange Online\n\nAttività pianificata di rinnovo del certificato SMTP/TLS su tenant Agenzia del Demanio (ref. tecnico: cert.admin@agenzia.it).\nDa eseguire fuori orario lavorativo previa conferma della finestra di manutenzione.',
         minuti: 20,
         attesaFino: 'Domani 09:00',
+        activities: [
+          { author: 'Mario Rossi', time: '11:40', kind: 'work', label: 'In attesa', text: 'In attesa conferma finestra di manutenzione per domani alle 09:00.' },
+          { author: 'Mario Rossi', time: '11:25', kind: 'sys', label: 'Aperto', text: 'Ticket aperto su segnalazione interna.' }
+        ],
         task: [
           { id: 'mt4', testo: 'Controllare rinnovo certificato Exchange', fatto: true, scadenza: 'Venerdì', autore: 'Mario Rossi' }
         ]
@@ -3293,9 +3309,16 @@
         stato: 'In corso',
         agenzia: 'Agenzia del Demanio',
         attivita: 'Casella condivisa',
+        reportedAt: '30/11/2026 10:15',
+        openedAt: '30/11/2026 10:18',
+        sla: 65,
+        slaLeft: '2h 40m',
         descrizione: 'Migrazione caselle condivise sede Roma\n\nAllineamento permessi FullAccess e SendAs sulle caselle condivise della sede di Roma (protocollo.roma@agenzia.it) dopo il cambio di struttura organizzativa.',
         minuti: 25,
         attesaFino: '',
+        activities: [
+          { author: 'Luigi Verdi', time: '10:35', kind: 'comment', label: 'Aggiornamento', text: 'Completata verifica deleghe su 4 caselle su 6.' }
+        ],
         task: [
           { id: 'mt6', testo: 'Completare spostamento caselle sede Roma', fatto: false, scadenza: 'Oggi 17:00', autore: 'Luigi Verdi' }
         ]
@@ -3305,9 +3328,16 @@
         stato: 'In attesa',
         agenzia: 'Agenzia Uno',
         attivita: 'Licenze',
+        reportedAt: '30/11/2026 09:40',
+        openedAt: '30/11/2026 09:45',
+        sla: 40,
+        slaLeft: '1h 35m',
         descrizione: 'Audit licenze Microsoft 365 E3\n\nEstrazione mensile licenze M365 E3 inattive da oltre 60 giorni per verifica riassegnazione con il referente di agenzia (licenze@agenzia.it).',
         minuti: 10,
         attesaFino: 'Oggi 16:00',
+        activities: [
+          { author: 'Sara Gialli', time: '10:05', kind: 'work', label: 'In attesa', text: 'Attesa estrazione report dal portale admin M365.' }
+        ],
         task: [
           { id: 'mt7', testo: 'Esportare report licenze inattive Q4', fatto: false, scadenza: 'Oggi 15:30', autore: 'Sara Gialli' }
         ]
@@ -4170,7 +4200,7 @@
     if (!activeU) return '<p style="font-size:12.5px;color:var(--subtle)">Nessuna utility configurata.</p>';
     return (activeU.campi || []).map(c => {
       const val = ui.utilityValues[c.id] ?? '';
-      const reqMark = c.obbligatorio ? ' *' : '';
+      const reqMark = c.obbligatorio ? '' : ' (opz.)';
       if (c.tipo === 'select' || (Array.isArray(c.opzioni) && c.opzioni.length > 0)) {
         return `
           <div>
@@ -4408,14 +4438,14 @@
         <div class="dock-sheet-head"><b>Utility</b>${peekBtnHTML()}</div>
         <div class="dock-sheet-body" style="padding:7px 12px;gap:6px">
           <div class="util-tk-bar">
-            <div class="util-tk-meta"><span>Ticket di riferimento</span><b>${targetTk ? `${esc(targetTk.numero)} · ${esc(refMail?.daNome || '')}` : 'Nessun ticket'}</b></div>
+            <div class="util-tk-meta"><span>Ticket di riferimento</span><b>${targetTk ? `${esc(targetTk.numero)} · ${esc(refMail?.daNome || '')}${refMail?.data ? ` (${esc(refMail.data)})` : ''}` : 'Nessun ticket'}</b></div>
             ${tks.length ? `<div class="chips">${tks.map(k => `<button type="button" class="chip ${targetTk?.numero === k.numero ? 'on' : ''}" data-util-tk="${esc(k.numero)}">${esc(k.numero)}</button>`).join('')}<button type="button" class="chip ${isNone ? 'on' : ''}" data-util-tk="none">Nessun ticket</button></div>` : ''}
           </div>
           <div class="util-ops">
             ${utils.map(u => {
               const sugAct = String(targetTk ? activityName(targetTk.attivita) : activityName((dati().suggerimenti || {})[t.id]?.attivitaId)).toLowerCase();
               const isSug = Boolean(sugAct && String(u.nome || '').toLowerCase() === sugAct);
-              return `<button type="button" class="util-op-card ${activeU?.id === u.id ? 'on' : ''}" data-util-op="${esc(u.id)}"><span class="util-op-head"><b>${esc(u.nome)}</b>${isSug ? '<span class="util-op-sug">Suggerita</span>' : ''}</span><span>${esc((u.campi || []).map(c => c.etichetta).join(' · ') || 'Utility operativa')}</span></button>`;
+              return `<button type="button" class="util-op-card ${activeU?.id === u.id ? 'on' : ''}" data-util-op="${esc(u.id)}"><span class="util-op-head"><b>${esc(u.nome)}</b>${isSug ? '<span class="util-op-sug">Suggerita</span>' : ''}</span><span>${esc(u.sottotitolo || (u.campi || []).map(c => c.etichetta).join(' · ') || 'Utility operativa')}</span></button>`;
             }).join('')}
           </div>
           ${utilityDynamicFieldsHTML(activeU, foundAddrs, refMail?.data ? `mail ${refMail.data}` : '')}
@@ -4689,7 +4719,7 @@
     const fwdIc = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 6L16 10.5 11.5 15"/><path d="M15.5 10.5h-7A4.5 4.5 0 0 0 4 15v.5"/></svg>';
     const locked = !isMine(t);
     const hasReply = hasReplyDraftFor(t.id), hasNote = hasNoteDraftFor(t.id);
-    const disAttr = locked ? 'disabled title="Prendi in carico il thread prima di agire" style="opacity:.4;cursor:not-allowed"' : '';
+    const disAttr = '';
     return `
       <div class="ed-actions" role="group" aria-label="Azioni messaggio">
         <button type="button" class="ed-act-btn note" data-ed-launch="note" ${disAttr || 'title="Nota interna"'}>${noteIc}${hasNote ? '<span class="ed-act-dot"></span>' : ''}</button>
@@ -5321,7 +5351,7 @@
       <div class="dock-sheet">
         <div class="dock-sheet-head"><b>Utility · ${esc(ml.numero)}</b>${peekBtnHTML()}</div>
         <div class="dock-sheet-body" style="padding:7px 12px;gap:6px">
-          <div class="util-ops">${utils.map(u => `<button type="button" class="util-op-card ${activeU?.id === u.id ? 'on' : ''}" data-util-op="${esc(u.id)}"><span class="util-op-head"><b>${esc(u.nome)}</b></span><span>${esc((u.campi || []).map(c => c.etichetta).join(' · ') || 'Utility')}</span></button>`).join('')}</div>
+          <div class="util-ops">${utils.map(u => `<button type="button" class="util-op-card ${activeU?.id === u.id ? 'on' : ''}" data-util-op="${esc(u.id)}"><span class="util-op-head"><b>${esc(u.nome)}</b></span><span>${esc(u.sottotitolo || (u.campi || []).map(c => c.etichetta).join(' · ') || 'Utility')}</span></button>`).join('')}</div>
           ${utilityDynamicFieldsHTML(activeU, foundAddrs, '')}
         </div>
         <div class="tray-foot"><span class="fwd-hint">${uReady ? `Applicata a ${ml.numero}` : 'Compila i campi obbligatori'}</span><button type="button" class="act-btn" ${uReady ? '' : 'disabled'} data-ml-utility-run="${esc(ml.numero)}">Esegui</button></div>
