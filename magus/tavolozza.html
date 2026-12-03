@@ -3012,16 +3012,16 @@
     utility: [
       {
         id: 'shared-mailbox-members',
-        nome: 'Membri casella condivisa',
+        nome: 'Casella condivisa',
         campi: [
-          { id: 'casella', etichetta: 'Indirizzo casella', tipo: 'email', obbligatorio: true, opzioni: [] }
+          { id: 'casella', etichetta: 'Membri · FullAccess / SendAs', tipo: 'email', obbligatorio: true, opzioni: [] }
         ]
       },
       {
         id: 'reset-mfa',
         nome: 'Reset MFA',
         campi: [
-          { id: 'utente', etichetta: 'Indirizzo utente', tipo: 'email', obbligatorio: true, opzioni: [] }
+          { id: 'utente', etichetta: 'Entra ID · Metodi di accesso', tipo: 'email', obbligatorio: true, opzioni: [] }
         ]
       }
     ],
@@ -3055,7 +3055,7 @@
             id: 2, daNome: 'Service Desk', daEmail: 'servicedesk@agenzia.it',
             a: ['anna.bianchi@agenzia.it'], cc: ['protocollo@agenzia.it', 'sara.gialli@agenzia.it'],
             data: '09:35', oggetto: 'R: Errore accesso casella condivisa', daServizio: true,
-            testo: 'Salve Anna, verifichiamo subito i permessi FullAccess e l\'automapping su protocollo@agenzia.it.',
+            testo: "Salve Anna, verifichiamo subito i permessi FullAccess e l'automapping su protocollo@agenzia.it.",
             allegati: []
           },
           {
@@ -3085,7 +3085,7 @@
             numero: 'SHP-0042', stato: 'In corso', agenzia: 'Agenzia del Demanio', attivita: 'Casella condivisa',
             mailId: 1, minuti: 15, attesaFino: '', descrizione: 'Permessi casella condivisa protocollo@agenzia.it'
           },
-          {
+        {
             numero: 'SHP-0045', stato: 'In attesa', agenzia: 'Agenzia del Demanio', attivita: 'Casella condivisa',
             mailId: 5, minuti: 10, attesaFino: 'Oggi 14:00', descrizione: 'Abilitazione sola lettura silvia.moretti@agenzia.it'
           }
@@ -3160,9 +3160,7 @@
         eventi: [
           { tipo: 'tag', autore: 'Luigi Verdi', data: '09:34', testo: "Verdi ha messo l'etichetta", dopoMailId: 31 }
         ],
-        task: [
-          { id: 'mt5', testo: 'Verificare federazione Teams dominio esterno', fatto: false, scadenza: 'Oggi 11:00', autore: 'Luigi Verdi' }
-        ]
+        task: []
       },
       {
         id: 109,
@@ -3215,11 +3213,11 @@
             numero: 'SHP-0041', stato: 'In corso', agenzia: 'Ministero Economia e Finanze', attivita: 'PEC e firme',
             mailId: 21, minuti: 20, attesaFino: '', descrizione: 'Attivazione PEC direzione'
           },
-          {
+        {
             numero: 'SHP-0044', stato: 'In attesa', agenzia: 'Ministero Economia e Finanze', attivita: 'PEC e firme',
             mailId: 21, minuti: 10, attesaFino: 'Oggi 14:00', descrizione: 'Firma mobile centralizzata'
           },
-          {
+        {
             numero: 'SHP-0047', stato: 'In corso', agenzia: 'Ministero Economia e Finanze', attivita: 'PEC e firme',
             mailId: 21, minuti: 5, attesaFino: '', descrizione: 'Verifica SPF/DKIM dominio PEC'
           }
@@ -3374,9 +3372,7 @@
       t.presoDaMe = true;
       t.stato = (t.ticket || []).some(k => /attesa|hold/i.test(k.stato)) ? 'attesa' : 'mia';
       (t.eventi ||= []).push({
-        tipo: 'tag',
-        autore: nomeUtente(),
-        data: 'ora',
+        tipo: 'tag', autore: nomeUtente(), data: 'ora',
         testo: eraCollega ? `${cognomeUtente()} è subentrato a ${String(prev).split(/\s+/).pop()}` : `${cognomeUtente()} ha preso in carico il thread`,
         dopoMailId: ultimoMailId(t)
       });
@@ -3388,21 +3384,10 @@
     async rilascia(threadId) {
       const t = trovaThread(threadId);
       if (!t || !t.presoDaMe) return;
-      if ((t.ticket || []).length > 0) {
-        avviso('Impossibile rilasciare un thread con ticket aperti', 'errore');
-        return;
-      }
-      t.presoDa = null;
-      t.presoDaMe = false;
-      t.stato = 'libera';
-      (t.eventi ||= []).push({
-        tipo: 'tag',
-        autore: nomeUtente(),
-        data: 'ora',
-        testo: `${cognomeUtente()} ha rilasciato il thread`,
-        dopoMailId: ultimoMailId(t)
-      });
-      avviso('Thread rilasciato', 'info');
+      if ((t.ticket || []).length > 0) { avviso('Impossibile rilasciare un thread con ticket aperti', 'errore'); return; }
+      t.presoDa = null; t.presoDaMe = false; t.stato = 'libera';
+      (t.eventi ||= []).push({ tipo: 'tag', autore: nomeUtente(), data: 'ora', testo: `${cognomeUtente()} ha rilasciato il thread`, dopoMailId: ultimoMailId(t) });
+      avviso('Etichetta rimossa', 'info');
       ridisegna();
     },
 
@@ -3410,23 +3395,16 @@
       const t = trovaThread(threadId);
       if (!t) return;
       t.fissato = !t.fissato;
-      avviso(t.fissato ? 'Mail fissata in alto' : 'PIN rimosso', 'info');
+      avviso(t.fissato ? 'Mail fissata in alto' : 'Fissaggio rimosso', 'info');
       ridisegna();
     },
 
     async ignora(threadId) {
       const t = trovaThread(threadId);
       if (!t) return;
-      t.stato = 'ignorata';
-      t.presoDaMe = false;
+      t.stato = 'ignorata'; t.presoDaMe = false;
       completaTaskThread(t);
-      (t.eventi ||= []).push({
-        tipo: 'cancel',
-        autore: nomeUtente(),
-        data: 'ora',
-        testo: `${cognomeUtente()} ha ignorato il thread`,
-        dopoMailId: ultimoMailId(t)
-      });
+      (t.eventi ||= []).push({ tipo: 'cancel', autore: nomeUtente(), data: 'ora', testo: `${cognomeUtente()} ha ignorato il thread`, dopoMailId: ultimoMailId(t) });
       aggiornaConteggiCartelle();
       avviso('Thread spostato in Ignorate', 'info');
       ridisegna();
@@ -3437,13 +3415,7 @@
       if (!t) return;
       t.stato = t.presoDa ? 'mia' : 'libera';
       t.presoDaMe = Boolean(t.presoDa === nomeUtente());
-      (t.eventi ||= []).push({
-        tipo: 'tag',
-        autore: nomeUtente(),
-        data: 'ora',
-        testo: `${cognomeUtente()} ha ripristinato il thread`,
-        dopoMailId: ultimoMailId(t)
-      });
+      (t.eventi ||= []).push({ tipo: 'tag', autore: nomeUtente(), data: 'ora', testo: `${cognomeUtente()} ha ripristinato il thread`, dopoMailId: ultimoMailId(t) });
       aggiornaConteggiCartelle();
       avviso('Thread ripristinato in coda', 'ok');
       ridisegna();
@@ -3452,10 +3424,7 @@
     async apriTicket(threadId, payload = {}) {
       const t = trovaThread(threadId);
       if (!t) return;
-      if (!t.presoDaMe) {
-        avviso('Prendi in carico il thread prima di aprire un ticket', 'errore');
-        return;
-      }
+      if (!t.presoDaMe) { avviso('Prendi in carico il thread prima di aprire un ticket', 'errore'); return; }
       const d = dati();
       const ag = (d.agenzie || []).find(a => a.id === payload.agenziaId || a.nome === payload.agenziaId);
       const ac = (d.attivita || []).find(a => a.id === payload.attivitaId || a.nome === payload.attivitaId);
@@ -3464,24 +3433,9 @@
       const numero = `SHP-00${seq++}`;
       const mailId = payload.mailId || ultimoMailId(t);
       const descrizione = (payload.descrizione || '').trim() || `${acNome} · ${agNome}`;
-      (t.ticket ||= []).unshift({
-        numero,
-        stato: 'In corso',
-        agenzia: agNome,
-        attivita: acNome,
-        mailId,
-        minuti: 15,
-        attesaFino: '',
-        descrizione
-      });
+      (t.ticket ||= []).unshift({ numero, stato: 'In corso', agenzia: agNome, attivita: acNome, mailId, minuti: 15, attesaFino: '', descrizione });
       if (!(t.cartelle || []).includes('tickets')) (t.cartelle ||= []).push('tickets');
-      (t.eventi ||= []).push({
-        tipo: 'ticket',
-        autore: nomeUtente(),
-        data: 'ora',
-        testo: `Aperto ${numero} · ${cognomeUtente()}`,
-        dopoMailId: mailId
-      });
+      (t.eventi ||= []).push({ tipo: 'ticket', autore: nomeUtente(), data: 'ora', testo: `Aperto ${numero} · ${cognomeUtente()}`, dopoMailId: mailId });
       aggiornaConteggiCartelle();
       avviso(`Ticket ${numero} aperto`, 'ok');
       ridisegna();
@@ -3493,78 +3447,42 @@
       const testo = String(payload.testo || '').trim();
       const minuti = payload.minuti !== undefined ? Number(payload.minuti) : undefined;
       const attesaFino = String(payload.attesaFino || '').trim();
-
       for (const t of d.thread || []) {
         const idx = (t.ticket || []).findIndex(k => k.numero === numero);
         if (idx >= 0) {
-          const tk = t.ticket[idx];
-          const prevMin = tk.minuti;
+          const tk = t.ticket[idx], prevMin = tk.minuti;
           if (minuti !== undefined && !Number.isNaN(minuti)) tk.minuti = Math.max(5, minuti);
           const minNote = minuti !== undefined && tk.minuti !== prevMin ? ` · ${tk.minuti} min salvati` : '';
           if (tipo === 'chiudi') {
             t.ticket.splice(idx, 1);
             const autoDone = !t.ticket.length ? completaTaskThread(t) : 0;
             if (!t.ticket.length) t.stato = 'risolta';
-            (t.eventi ||= []).push({
-              tipo: 'close',
-              autore: nomeUtente(),
-              data: 'ora',
-              testo: `Chiuso ${numero} · ${cognomeUtente()}`,
-              dopoMailId: ultimoMailId(t)
-            });
+            (t.eventi ||= []).push({ tipo: 'close', autore: nomeUtente(), data: 'ora', testo: `Chiuso ${numero} · ${cognomeUtente()}`, dopoMailId: ultimoMailId(t) });
             aggiornaConteggiCartelle();
             avviso(`Ticket ${numero} chiuso${autoDone ? ` · ${autoDone} attività concluse` : ''}${minNote}`, 'ok');
           } else if (tipo === 'attesa') {
-            tk.stato = 'In attesa';
-            tk.attesaFino = attesaFino || 'Da definire';
-            t.stato = 'attesa';
-            (t.eventi ||= []).push({
-              tipo: 'hold',
-              autore: nomeUtente(),
-              data: 'ora',
-              testo: `${numero} in attesa (${tk.attesaFino}) · ${cognomeUtente()}`,
-              dopoMailId: ultimoMailId(t)
-            });
+            tk.stato = 'In attesa'; tk.attesaFino = attesaFino || 'Da definire'; t.stato = 'attesa';
+            (t.eventi ||= []).push({ tipo: 'hold', autore: nomeUtente(), data: 'ora', testo: `${numero} in attesa (${tk.attesaFino}) · ${cognomeUtente()}`, dopoMailId: ultimoMailId(t) });
             avviso(`${numero} in attesa (${tk.attesaFino})${minNote}`, 'ok');
           } else {
             const eraAttesa = /attesa|hold/i.test(tk.stato);
-            tk.stato = 'In corso';
-            tk.attesaFino = '';
+            tk.stato = 'In corso'; tk.attesaFino = '';
             if (t.stato === 'attesa' && !(t.ticket || []).some(k => /attesa|hold/i.test(k.stato))) t.stato = 'mia';
-            (t.eventi ||= []).push({
-              tipo: 'update',
-              autore: nomeUtente(),
-              data: 'ora',
-              testo: `Aggiornato ${numero}${testo ? `: ${testo.slice(0, 60)}` : ''} · ${cognomeUtente()}`,
-              dopoMailId: ultimoMailId(t)
-            });
+            (t.eventi ||= []).push({ tipo: 'update', autore: nomeUtente(), data: 'ora', testo: `Aggiornato ${numero}${testo ? `: ${testo.slice(0, 60)}` : ''} · ${cognomeUtente()}`, dopoMailId: ultimoMailId(t) });
             avviso(`${numero} aggiornato${eraAttesa ? ' · tornato In corso' : ''}${minNote}`, 'ok');
           }
           ridisegna();
           return;
         }
       }
-
       const mlIdx = (d.ticketSenzaMail || []).findIndex(x => x.numero === numero);
       if (mlIdx >= 0) {
-        const ml = d.ticketSenzaMail[mlIdx];
-        const prevMin = ml.minuti;
+        const ml = d.ticketSenzaMail[mlIdx], prevMin = ml.minuti;
         if (minuti !== undefined && !Number.isNaN(minuti)) ml.minuti = Math.max(5, minuti);
         const minNote = minuti !== undefined && ml.minuti !== prevMin ? ` · ${ml.minuti} min salvati` : '';
-        if (tipo === 'chiudi') {
-          d.ticketSenzaMail.splice(mlIdx, 1);
-          completaTaskTicket(numero);
-          avviso(`Ticket ${numero} chiuso${minNote}`, 'ok');
-        } else if (tipo === 'attesa') {
-          ml.stato = 'In attesa';
-          ml.attesaFino = attesaFino || 'Da definire';
-          avviso(`${numero} in attesa (${ml.attesaFino})${minNote}`, 'ok');
-        } else {
-          const eraAttesa = /attesa|hold/i.test(ml.stato);
-          ml.stato = 'In corso';
-          ml.attesaFino = '';
-          avviso(`${numero} aggiornato${eraAttesa ? ' · tornato In corso' : ''}${minNote}`, 'ok');
-        }
+        if (tipo === 'chiudi') { d.ticketSenzaMail.splice(mlIdx, 1); completaTaskTicket(numero); avviso(`Ticket ${numero} chiuso${minNote}`, 'ok'); }
+        else if (tipo === 'attesa') { ml.stato = 'In attesa'; ml.attesaFino = attesaFino || 'Da definire'; avviso(`${numero} in attesa (${ml.attesaFino})${minNote}`, 'ok'); }
+        else { const eraAttesa = /attesa|hold/i.test(ml.stato); ml.stato = 'In corso'; ml.attesaFino = ''; avviso(`${numero} aggiornato${eraAttesa ? ' · tornato In corso' : ''}${minNote}`, 'ok'); }
         ridisegna();
       }
     },
@@ -3574,99 +3492,42 @@
       const grp = (d.gruppi || []).find(g => g.id === payload.gruppoId || g.nome === payload.gruppoId);
       const grpCode = grp?.id || payload.gruppoId || '';
       const testo = String(payload.testo || '').trim();
-
       for (const t of d.thread || []) {
         const idx = (t.ticket || []).findIndex(k => k.numero === numero);
         if (idx >= 0) {
           t.ticket.splice(idx, 1);
           if (testo) {
-            (t.mail ||= []).push({
-              id: Date.now(),
-              daNome: 'Service Desk',
-              daEmail: d.utente?.casella || '',
-              a: [grp?.nome || grpCode],
-              cc: [],
-              data: 'ora',
-              oggetto: `I: [${grpCode}] ${t.oggetto}`,
-              testo,
-              daServizio: true,
-              allegati: []
-            });
+            (t.mail ||= []).push({ id: Date.now(), daNome: 'Service Desk', daEmail: d.utente?.casella || '', a: [grp?.nome || grpCode], cc: [], data: 'ora', oggetto: `I: [${grpCode}] ${t.oggetto}`, testo, daServizio: true, allegati: [] });
           }
-          if (!t.ticket.length) {
-            t.stato = 'inoltrata';
-            t.presoDa = grpCode;
-            t.presoDaMe = false;
-            completaTaskThread(t);
-          }
-          (t.eventi ||= []).push({
-            tipo: 'forward',
-            autore: nomeUtente(),
-            data: 'ora',
-            testo: `${cognomeUtente()} ha inoltrato ${numero} a [${grpCode}]`,
-            dopoMailId: ultimoMailId(t)
-          });
+          if (!t.ticket.length) { t.stato = 'inoltrata'; t.presoDa = grpCode; t.presoDaMe = false; completaTaskThread(t); }
+          (t.eventi ||= []).push({ tipo: 'forward', autore: nomeUtente(), data: 'ora', testo: `${cognomeUtente()} ha inoltrato ${numero} a [${grpCode}]`, dopoMailId: ultimoMailId(t) });
           aggiornaConteggiCartelle();
           avviso(`${numero} inoltrato a [${grpCode}]`, 'ok');
           ridisegna();
           return;
         }
       }
-
       const mlIdx = (d.ticketSenzaMail || []).findIndex(x => x.numero === numero);
-      if (mlIdx >= 0) {
-        d.ticketSenzaMail.splice(mlIdx, 1);
-        completaTaskTicket(numero);
-        avviso(`${numero} inoltrato a [${grpCode}]`, 'ok');
-        ridisegna();
-      }
+      if (mlIdx >= 0) { d.ticketSenzaMail.splice(mlIdx, 1); completaTaskTicket(numero); avviso(`${numero} inoltrato a [${grpCode}]`, 'ok'); ridisegna(); }
     },
 
     async rispondi(threadId, payload = {}) {
       const t = trovaThread(threadId);
       if (!t) return;
-      if (!t.presoDaMe) {
-        avviso('Prendi in carico il thread prima di rispondere', 'errore');
-        return;
-      }
-      const d = dati();
-      const modo = payload.modo || 'rispondi';
-      const testo = String(payload.testo || '').trim();
-      const bodyText = modo === 'inoltra'
-        ? `${testo ? testo + '\n\n' : ''}— Mail inoltrata a ${(payload.a || []).join(', ')}`
-        : testo;
-      (t.mail ||= []).push({
-        id: Date.now(),
-        daNome: 'Service Desk',
-        daEmail: d.utente?.casella || '',
-        a: Array.isArray(payload.a) ? payload.a : [],
-        cc: Array.isArray(payload.cc) ? payload.cc : [],
-        data: 'ora',
-        oggetto: payload.oggetto || `R: ${t.oggetto}`,
-        testo: bodyText,
-        daServizio: true,
-        allegati: []
-      });
+      if (!t.presoDaMe) { avviso('Prendi in carico il thread prima di rispondere', 'errore'); return; }
+      const d = dati(), modo = payload.modo || 'rispondi', testo = String(payload.testo || '').trim();
+      const bodyText = modo === 'inoltra' ? `${testo ? testo + '\n\n' : ''}— Mail inoltrata a ${(payload.a || []).join(', ')}` : testo;
+      (t.mail ||= []).push({ id: Date.now(), daNome: 'Service Desk', daEmail: d.utente?.casella || '', a: Array.isArray(payload.a) ? payload.a : [], cc: Array.isArray(payload.cc) ? payload.cc : [], data: 'ora', oggetto: payload.oggetto || `R: ${t.oggetto}`, testo: bodyText, daServizio: true, allegati: [] });
       t.ultimaAttivita = 'ora';
       avviso(modo === 'inoltra' ? 'Mail inoltrata' : 'Risposta inviata', 'ok');
       ridisegna();
     },
 
     async aggiungiNota(threadId, testo) {
-      const t = trovaThread(threadId);
-      const clean = String(testo || '').trim();
+      const t = trovaThread(threadId), clean = String(testo || '').trim();
       if (!t || !clean) return;
-      if (!t.presoDaMe) {
-        avviso('Prendi in carico il thread prima di aggiungere una nota', 'errore');
-        return;
-      }
-      (t.note ||= []).push({
-        id: `n${Date.now()}`,
-        autore: nomeUtente(),
-        data: 'ora',
-        testo: clean,
-        dopoMailId: ultimoMailId(t)
-      });
+      if (!t.presoDaMe) { avviso('Prendi in carico il thread prima di aggiungere una nota', 'errore'); return; }
+      (t.note ||= []).push({ id: `n${Date.now()}`, autore: nomeUtente(), data: 'ora', testo: clean, dopoMailId: ultimoMailId(t) });
       aggiornaConteggiCartelle();
       avviso('Nota interna aggiunta', 'ok');
       ridisegna();
@@ -3675,9 +3536,7 @@
     async aggiungiTask(destinazione = {}, testo, scadenza) {
       const clean = String(testo || '').trim();
       if (!clean) return;
-      const d = dati();
-      const id = `t${Date.now()}`;
-      const due = scadenza || '';
+      const d = dati(), id = `t${Date.now()}`, due = scadenza || '';
       if (destinazione.threadId != null) {
         const t = trovaThread(destinazione.threadId);
         if (!t) return;
@@ -3694,28 +3553,15 @@
     },
 
     async spuntaTask(taskId) {
-      const d = dati();
-      let toggled = null;
-      const sync = list => {
-        (list || []).forEach(x => {
-          if (String(x.id) === String(taskId)) {
-            if (toggled === null) toggled = !x.fatto;
-            x.fatto = toggled;
-          }
-        });
-      };
-      sync(d.mieiTask);
-      (d.thread || []).forEach(t => sync(t.task));
-      (d.ticketSenzaMail || []).forEach(ml => sync(ml.task));
+      const d = dati(); let toggled = null;
+      const sync = list => (list || []).forEach(x => { if (String(x.id) === String(taskId)) { if (toggled === null) toggled = !x.fatto; x.fatto = toggled; } });
+      sync(d.mieiTask); (d.thread || []).forEach(t => sync(t.task)); (d.ticketSenzaMail || []).forEach(ml => sync(ml.task));
       ridisegna();
     },
 
     async eliminaTask(taskId) {
-      const d = dati();
-      const drop = list => (list || []).filter(x => String(x.id) !== String(taskId));
-      d.mieiTask = drop(d.mieiTask);
-      (d.thread || []).forEach(t => { t.task = drop(t.task); });
-      (d.ticketSenzaMail || []).forEach(ml => { ml.task = drop(ml.task); });
+      const d = dati(), drop = list => (list || []).filter(x => String(x.id) !== String(taskId));
+      d.mieiTask = drop(d.mieiTask); (d.thread || []).forEach(t => { t.task = drop(t.task); }); (d.ticketSenzaMail || []).forEach(ml => { ml.task = drop(ml.task); });
       avviso('Attività eliminata', 'info');
       ridisegna();
     },
@@ -3731,35 +3577,18 @@
       const ag = (d.agenzie || []).find(a => a.id === payload.agenziaId || a.nome === payload.agenziaId);
       const ac = (d.attivita || []).find(a => a.id === payload.attivitaId || a.nome === payload.attivitaId);
       const numero = `SHP-M-${20 + (d.ticketSenzaMail || []).length}`;
-      (d.ticketSenzaMail ||= []).unshift({
-        numero,
-        stato: 'In corso',
-        agenzia: ag?.nome || payload.agenziaId || '',
-        attivita: ac?.nome || payload.attivitaId || '',
-        descrizione: String(payload.descrizione || '').trim(),
-        minuti: 10,
-        attesaFino: '',
-        task: []
-      });
+      (d.ticketSenzaMail ||= []).unshift({ numero, stato: 'In corso', agenzia: ag?.nome || payload.agenziaId || '', attivita: ac?.nome || payload.attivitaId || '', descrizione: String(payload.descrizione || '').trim(), minuti: 10, attesaFino: '', task: [] });
       avviso(`Ticket ${numero} aperto`, 'ok');
       ridisegna();
     },
 
     async eseguiUtility(utilityId, numeroTicket, valori = {}) {
-      const d = dati();
-      const u = (d.utility || []).find(x => x.id === utilityId);
-      const uNome = u?.nome || utilityId;
+      const d = dati(), u = (d.utility || []).find(x => x.id === utilityId), uNome = u?.nome || utilityId;
       const valSummary = Object.values(valori).filter(Boolean).join(', ');
       if (numeroTicket) {
         for (const t of d.thread || []) {
           if ((t.ticket || []).some(k => k.numero === numeroTicket)) {
-            (t.eventi ||= []).push({
-              tipo: 'utility',
-              autore: nomeUtente(),
-              data: 'ora',
-              testo: `Utility (${uNome})${valSummary ? ` su ${valSummary}` : ''} · su ${numeroTicket} · ${cognomeUtente()}`,
-              dopoMailId: ultimoMailId(t)
-            });
+            (t.eventi ||= []).push({ tipo: 'utility', autore: nomeUtente(), data: 'ora', testo: `Utility (${uNome})${valSummary ? ` su ${valSummary}` : ''} · su ${numeroTicket} · ${cognomeUtente()}`, dopoMailId: ultimoMailId(t) });
             break;
           }
         }
@@ -3769,25 +3598,16 @@
     },
 
     async apriAllegato(mailId, allegatoId) {
-      const d = dati();
-      let found = null;
+      const d = dati(); let found = null;
       for (const t of d.thread || []) {
         const m = (t.mail || []).find(x => String(x.id) === String(mailId));
-        if (m) {
-          found = (m.allegati || []).find(a => String(a.id) === String(allegatoId));
-          if (found) break;
-        }
+        if (m) { found = (m.allegati || []).find(a => String(a.id) === String(allegatoId)); if (found) break; }
       }
       avviso(`Download avviato: ${found?.nome || allegatoId}`, 'info');
     },
 
-    async apriImpostazioni() {
-      avviso('Impostazioni', 'info');
-    },
-
-    async esci() {
-      avviso('Disconnessione…', 'info');
-    }
+    async apriImpostazioni() { avviso('Impostazioni', 'info'); },
+    async esci() { avviso('Disconnessione…', 'info'); }
   };
 })();
 
@@ -3972,6 +3792,15 @@
     if (isMine(t)) return utenteCognome();
     return cognomeDa(t.presoDa || '');
   };
+  const refNowMinutes = () => {
+    const now = new Date();
+    let ref = now.getHours() * 60 + now.getMinutes();
+    (dati().thread || []).forEach(t => {
+      const m = String(t.ultimaAttivita || '').trim().match(/^(\d{1,2}):(\d{2})$/);
+      if (m) ref = Math.max(ref, Number(m[1]) * 60 + Number(m[2]));
+    });
+    return ref;
+  };
   const isTaskLate = task => {
     if (!task || task.fatto) return false;
     const due = String(task.scadenza || '').trim();
@@ -3979,8 +3808,7 @@
     if (/scadut|ieri/i.test(due)) return true;
     const m = due.match(/^Oggi\s+(\d{1,2}):(\d{2})/i);
     if (!m) return false;
-    const now = new Date();
-    return (Number(m[1]) * 60 + Number(m[2])) < (now.getHours() * 60 + now.getMinutes());
+    return (Number(m[1]) * 60 + Number(m[2])) < refNowMinutes();
   };
   const mlTitle = ml => {
     const desc = String(ml?.descrizione || '').trim();
@@ -4584,7 +4412,11 @@
             ${tks.length ? `<div class="chips">${tks.map(k => `<button type="button" class="chip ${targetTk?.numero === k.numero ? 'on' : ''}" data-util-tk="${esc(k.numero)}">${esc(k.numero)}</button>`).join('')}<button type="button" class="chip ${isNone ? 'on' : ''}" data-util-tk="none">Nessun ticket</button></div>` : ''}
           </div>
           <div class="util-ops">
-            ${utils.map(u => `<button type="button" class="util-op-card ${activeU?.id === u.id ? 'on' : ''}" data-util-op="${esc(u.id)}"><span class="util-op-head"><b>${esc(u.nome)}</b></span><span>${esc((u.campi || []).map(c => c.etichetta).join(' · ') || 'Utility operativa')}</span></button>`).join('')}
+            ${utils.map(u => {
+              const sugAct = String(targetTk ? activityName(targetTk.attivita) : activityName((dati().suggerimenti || {})[t.id]?.attivitaId)).toLowerCase();
+              const isSug = Boolean(sugAct && String(u.nome || '').toLowerCase() === sugAct);
+              return `<button type="button" class="util-op-card ${activeU?.id === u.id ? 'on' : ''}" data-util-op="${esc(u.id)}"><span class="util-op-head"><b>${esc(u.nome)}</b>${isSug ? '<span class="util-op-sug">Suggerita</span>' : ''}</span><span>${esc((u.campi || []).map(c => c.etichetta).join(' · ') || 'Utility operativa')}</span></button>`;
+            }).join('')}
           </div>
           ${utilityDynamicFieldsHTML(activeU, foundAddrs, refMail?.data ? `mail ${refMail.data}` : '')}
         </div>
